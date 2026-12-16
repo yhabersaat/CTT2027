@@ -1,0 +1,431 @@
+﻿{
+  "properties": {
+    "connectionReferences": {
+      "shared_office365": {
+        "api": {
+          "name": "shared_office365"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "cr_cttassistant.shared_office365.8722d0c96c9b4d98bfbfde40c83da695"
+        },
+        "runtimeSource": "invoker",
+        "connectionName": "8722d0c96c9b4d98bfbfde40c83da695"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Skills",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "Title": {
+                  "title": "Title",
+                  "type": "string",
+                  "description": "Session title.",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "Start": {
+                  "title": "Start",
+                  "type": "string",
+                  "description": "Session start date and time in Tallinn time, ISO 8601 without offset, for example 2027-02-04T10:45:00.",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "End": {
+                  "title": "End",
+                  "type": "string",
+                  "description": "Session end date and time in Tallinn time, ISO 8601 without offset, for example 2027-02-04T11:30:00.",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "Location": {
+                  "title": "Location",
+                  "type": "string",
+                  "description": "Room, floor, Tallinn Creative Hub, Kursi tn 3, Tallinn.",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "required": [
+                "Title",
+                "Start",
+                "End",
+                "Location"
+              ]
+            }
+          },
+          "metadata": {
+            "associatedData": {
+              "graph": {
+                "name": "Add a session to my calendar",
+                "nodes": [
+                  {
+                    "id": "start-7b8a022c-0570-4315-b794-93e60d0a7164",
+                    "name": "When an agent calls the flow",
+                    "type": "start",
+                    "version": 1,
+                    "position": {
+                      "x": 250,
+                      "y": 0
+                    },
+                    "data": {
+                      "config": {
+                        "triggerType": "connector",
+                        "connector": {
+                          "apiName": "Skills",
+                          "operationName": "When_an_agent_calls_the_flow",
+                          "displayName": "When an agent calls the flow",
+                          "kind": "Skills",
+                          "inputs": {
+                            "schema": {
+                              "type": "object",
+                              "properties": {
+                                "Title": {
+                                  "title": "Title",
+                                  "type": "string",
+                                  "description": "Session title.",
+                                  "x-ms-content-hint": "TEXT",
+                                  "x-ms-dynamically-added": true
+                                },
+                                "Start": {
+                                  "title": "Start",
+                                  "type": "string",
+                                  "description": "Session start date and time in Tallinn time, ISO 8601 without offset, for example 2027-02-04T10:45:00.",
+                                  "x-ms-content-hint": "TEXT",
+                                  "x-ms-dynamically-added": true
+                                },
+                                "End": {
+                                  "title": "End",
+                                  "type": "string",
+                                  "description": "Session end date and time in Tallinn time, ISO 8601 without offset, for example 2027-02-04T11:30:00.",
+                                  "x-ms-content-hint": "TEXT",
+                                  "x-ms-dynamically-added": true
+                                },
+                                "Location": {
+                                  "title": "Location",
+                                  "type": "string",
+                                  "description": "Room, floor, Tallinn Creative Hub, Kursi tn 3, Tallinn.",
+                                  "x-ms-content-hint": "TEXT",
+                                  "x-ms-dynamically-added": true
+                                }
+                              },
+                              "required": [
+                                "Title",
+                                "Start",
+                                "End",
+                                "Location"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "properties": {},
+                            "required": []
+                          }
+                        }
+                      ]
+                    },
+                    "measured": {
+                      "width": 261,
+                      "height": 66
+                    }
+                  },
+                  {
+                    "id": "connector-144642af-75a7-4c81-8852-c9e30240d97f",
+                    "name": "Create event (V4)",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 600,
+                      "y": 0
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_office365",
+                        "displayName": "Office 365 Outlook",
+                        "iconUri": "https://res-1.cdn.office.net/files/fabric-cdn-prod_20251008.001/assets/brand-icons/product/svg/outlook_48x1.svg",
+                        "brandColor": "#0078D4",
+                        "operationName": "V4CalendarPostItem",
+                        "connectionName": "shared_office365",
+                        "operationType": "OpenApiConnection",
+                        "parametersSchema": {
+                          "type": "object",
+                          "properties": {
+                            "table": {
+                              "type": "string",
+                              "title": "Calendar id",
+                              "description": "Select a calendar"
+                            },
+                            "item": {
+                              "type": "object",
+                              "title": "Event",
+                              "properties": {
+                                "subject": {
+                                  "type": "string",
+                                  "title": "Subject",
+                                  "description": "Subject of the event.",
+                                  "x-ms-property-name-alias": "item/subject"
+                                },
+                                "start": {
+                                  "type": "string",
+                                  "title": "Start time",
+                                  "format": "date-time",
+                                  "description": "Start time of the event (example: \u00272017-08-29T04:00:00.0000000\u0027).",
+                                  "x-ms-property-name-alias": "item/start"
+                                },
+                                "end": {
+                                  "type": "string",
+                                  "title": "End time",
+                                  "format": "date-time",
+                                  "description": "End time of the event (example: \u00272017-08-29T05:00:00.0000000\u0027).",
+                                  "x-ms-property-name-alias": "item/end"
+                                },
+                                "timeZone": {
+                                  "type": "string",
+                                  "title": "Time zone",
+                                  "description": "Time zone of the event.",
+                                  "x-ms-property-name-alias": "item/timeZone"
+                                },
+                                "location": {
+                                  "type": "string",
+                                  "title": "Location",
+                                  "description": "Location of the event.",
+                                  "x-ms-visibility": "important",
+                                  "x-ms-property-name-alias": "item/location"
+                                }
+                              },
+                              "required": [
+                                "end",
+                                "start",
+                                "subject",
+                                "timeZone"
+                              ],
+                              "description": "Event to create.",
+                              "x-ms-property-name-alias": "item"
+                            }
+                          },
+                          "required": [
+                            "table",
+                            "item"
+                          ]
+                        },
+                        "parameters": {
+                          "table": "Calendar",
+                          "item/subject": "@triggerBody()?[\u0027Title\u0027]",
+                          "item/start": "@triggerBody()?[\u0027Start\u0027]",
+                          "item/end": "@triggerBody()?[\u0027End\u0027]",
+                          "item/timeZone": "(UTC\u002B02:00) Helsinki, Kyiv, Riga, Sofia, Tallinn, Vilnius",
+                          "item/location": "@triggerBody()?[\u0027Location\u0027]"
+                        }
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "properties": {}
+                          }
+                        }
+                      ]
+                    },
+                    "measured": {
+                      "width": 240,
+                      "height": 66
+                    }
+                  },
+                  {
+                    "id": "builtinFunction-76567098-f861-4e48-9aa0-60814ea65f82",
+                    "name": "Respond to the agent",
+                    "type": "builtinFunction",
+                    "version": 1,
+                    "position": {
+                      "x": 950,
+                      "y": 0
+                    },
+                    "data": {
+                      "config": {
+                        "operationId": "response",
+                        "operationName": "response",
+                        "displayName": "Respond to the agent",
+                        "category": "request",
+                        "categoryDisplayName": "Request",
+                        "iconUri": "",
+                        "brandColor": "",
+                        "parameters": {
+                          "schema": {
+                            "type": "object",
+                            "properties": {
+                              "text": {
+                                "title": "Message",
+                                "type": "string",
+                                "x-ms-content-hint": "TEXT",
+                                "x-ms-dynamically-added": true
+                              }
+                            },
+                            "required": [
+                              "text"
+                            ]
+                          },
+                          "body": {
+                            "text": "Added to your Outlook calendar: @{triggerBody()?[\u0027Title\u0027]} (@{triggerBody()?[\u0027Start\u0027]} to @{triggerBody()?[\u0027End\u0027]}, Tallinn time) at @{triggerBody()?[\u0027Location\u0027]}."
+                          }
+                        },
+                        "description": "Respond to the calling agent with typed outputs.",
+                        "kind": "Skills"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "description": "Function output"
+                          }
+                        }
+                      ]
+                    },
+                    "measured": {
+                      "width": 240,
+                      "height": 66
+                    }
+                  }
+                ],
+                "edges": [
+                  {
+                    "id": "edge-start-7b8a022c-0570-4315-b794-93e60d0a7164-connector-144642af-75a7-4c81-8852-c9e30240d97f",
+                    "source": "start-7b8a022c-0570-4315-b794-93e60d0a7164",
+                    "target": "connector-144642af-75a7-4c81-8852-c9e30240d97f"
+                  },
+                  {
+                    "id": "edge-connector-144642af-75a7-4c81-8852-c9e30240d97f-builtinFunction-76567098-f861-4e48-9aa0-60814ea65f82",
+                    "source": "connector-144642af-75a7-4c81-8852-c9e30240d97f",
+                    "target": "builtinFunction-76567098-f861-4e48-9aa0-60814ea65f82"
+                  }
+                ],
+                "connectionReferences": {
+                  "shared_office365": {
+                    "api": {
+                      "name": "shared_office365"
+                    },
+                    "connection": {
+                      "connectionReferenceLogicalName": "cr_cttassistant.shared_office365.8722d0c96c9b4d98bfbfde40c83da695"
+                    },
+                    "runtimeSource": "invoker",
+                    "connectionName": "8722d0c96c9b4d98bfbfde40c83da695"
+                  }
+                },
+                "parameters": {
+                  "$authentication": {
+                    "type": "SecureObject",
+                    "defaultValue": {}
+                  },
+                  "$connections": {
+                    "type": "Object",
+                    "defaultValue": {}
+                  }
+                }
+              },
+              "nodeActionMapping": {
+                "connector-144642af-75a7-4c81-8852-c9e30240d97f": [
+                  "Create_event_(V4)"
+                ],
+                "builtinFunction-76567098-f861-4e48-9aa0-60814ea65f82": [
+                  "Respond_to_the_agent"
+                ]
+              },
+              "canvasOrientation": "horizontal"
+            }
+          }
+        }
+      },
+      "actions": {
+        "Create_event_(V4)": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "table": "Calendar",
+              "item/subject": "@triggerBody()?[\u0027Title\u0027]",
+              "item/start": "@triggerBody()?[\u0027Start\u0027]",
+              "item/end": "@triggerBody()?[\u0027End\u0027]",
+              "item/timeZone": "(UTC\u002B02:00) Helsinki, Kyiv, Riga, Sofia, Tallinn, Vilnius",
+              "item/location": "@triggerBody()?[\u0027Location\u0027]"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+              "connectionName": "shared_office365",
+              "operationId": "V4CalendarPostItem"
+            }
+          },
+          "metadata": {
+            "description": "Create event (V4)",
+            "nodeId": "connector-144642af-75a7-4c81-8852-c9e30240d97f"
+          }
+        },
+        "Respond_to_the_agent": {
+          "type": "Response",
+          "kind": "Skills",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "Message",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "required": [
+                "text"
+              ]
+            },
+            "statusCode": 200,
+            "body": {
+              "text": "Added to your Outlook calendar: @{triggerBody()?[\u0027Title\u0027]} (@{triggerBody()?[\u0027Start\u0027]} to @{triggerBody()?[\u0027End\u0027]}, Tallinn time) at @{triggerBody()?[\u0027Location\u0027]}."
+            }
+          },
+          "runAfter": {
+            "Create_event_(V4)": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "description": "Respond to the agent",
+            "nodeId": "builtinFunction-76567098-f861-4e48-9aa0-60814ea65f82"
+          }
+        }
+      },
+      "outputs": {},
+      "metadata": {
+        "telemetryMetadata": {
+          "creationSource": "WorkflowDesigner",
+          "modifiedSources": "WorkflowDesigner"
+        }
+      }
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}

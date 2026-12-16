@@ -1,0 +1,6 @@
+mcs.metadata:
+  componentName: plan-my-conference
+  description: Use when an attendee asks for a personal Cloud Tech Tallinn 2027 plan, agenda, recommendations or what to attend based on their favourite topics, interests, role or experience level.
+  schemaName: cr_cttassistant.skill.planmyconference_iwJ
+kind: InlineAgentSkill
+skillFolderName: plan-my-conference

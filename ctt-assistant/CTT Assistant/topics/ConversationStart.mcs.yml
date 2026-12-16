@@ -1,0 +1,10 @@
+mcs.metadata:
+  componentName: Conversation Start
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnConversationStart
+  id: main
+  actions:
+    - kind: SendActivity
+      id: sendWelcome
+      activity: "Welcome to Cloud Tech Tallinn 2027! I can answer your questions about sessions, speakers, the schedule, rooms, the venue, travel, hotels, tickets and sponsorship. I can also build a personal conference plan around your favourite topics and add sessions to your calendar. All times are Tallinn time."
