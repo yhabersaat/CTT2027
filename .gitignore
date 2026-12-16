@@ -1,0 +1,8 @@
+# Local agent registration (environment and tenant specific)
+**/.config/agent.config.json
+
+# Generated local sync state for the connected environment
+**/.mcs/
+
+# Source conference logo and spec material
+**/assets/
