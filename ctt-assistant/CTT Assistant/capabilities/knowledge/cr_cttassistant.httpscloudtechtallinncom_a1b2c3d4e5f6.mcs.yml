@@ -1,0 +1,7 @@
+mcs.metadata:
+  componentName: https://cloudtechtallinn.com/
+  description: "Official Cloud Tech Tallinn 2027 conference website: sessions, speakers, schedule, programme, rooms, venue, travel, hotels, tickets, sponsors and sponsorship."
+kind: KnowledgeSourceConfiguration
+source:
+  kind: WebsiteKnowledgeSource
+  siteUrl: "https://cloudtechtallinn.com/"

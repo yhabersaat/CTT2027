@@ -1,0 +1,32 @@
+﻿jsonFileName: workflows/Addasessiontomycalendar-13434eab-a00b-4434-bf72-1259f42ed0c0/workflow.json
+workflowId: 13434eab-a00b-4434-bf72-1259f42ed0c0
+name: Add a session to my calendar
+type: 1
+description: Creates an Outlook calendar event for a Cloud Tech Tallinn 2027 session, in Tallinn time (FLE Standard Time).
+subprocess: false
+category: 5
+mode: 0
+scope: 4
+onDemand: false
+triggerOnCreate: false
+triggerOnDelete: false
+asyncAutodelete: false
+syncWorkflowLogOnFailure: false
+stateCode: 1
+statusCode: 2
+runAs: 1
+isTransacted: true
+introducedVersion: 1.0.0.0
+isCustomizable:
+  value: true
+  canBeChanged: true
+  managedPropertyLogicalName: iscustomizableanddeletable
+businessProcessType: 0
+isCustomProcessingStepAllowedForOtherPublishers:
+  value: true
+  canBeChanged: true
+  managedPropertyLogicalName: canbedeleted
+modernFlowType: 1
+primaryEntity: none
+connectionReferences:
+- cr_cttassistant.shared_office365.8722d0c96c9b4d98bfbfde40c83da695

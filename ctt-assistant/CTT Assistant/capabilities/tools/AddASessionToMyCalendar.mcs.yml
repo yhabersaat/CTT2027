@@ -1,0 +1,26 @@
+mcs.metadata:
+  componentName: Add a session to my calendar
+  description: Creates an Outlook calendar event for a Cloud Tech Tallinn 2027 session. Use it only after the attendee has confirmed the session title, start and end time (Tallinn time) and location (room, floor, Tallinn Creative Hub, Kursi tn 3, Tallinn).
+kind: WorkflowTool
+workflowId: 13434eab-a00b-4434-bf72-1259f42ed0c0
+toolInputs:
+  - name: Title
+    displayName: Title
+    description: Session title.
+  - name: Start
+    displayName: Start
+    description: Session start date and time in Tallinn time, ISO 8601 without offset, for example 2027-02-04T10:45:00.
+  - name: End
+    displayName: End
+    description: Session end date and time in Tallinn time, ISO 8601 without offset, for example 2027-02-04T11:30:00.
+  - name: Location
+    displayName: Location
+    description: Room, floor, Tallinn Creative Hub, Kursi tn 3, Tallinn.
+toolOutputs:
+  - name: text
+    displayName: Message
+
+connectionProperties:
+  $kind: ConnectionProperties
+  diagnostics:
+  mode: Invoker
